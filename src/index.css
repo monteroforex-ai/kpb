@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Design tokens. Dark es el tema diseñado, no un light invertido.
+   Los acentos están validados para separación CVD contra --color-surface. */
+@theme {
+  /* Paleta "Champán": oro apagado sobre negro cálido. */
+  --color-plane: #0e0d0b;
+  --color-surface: #17150f;
+  --color-raised: #221e15;
+  --color-hairline: #342f22;
+
+  --color-ink: #f4f0e7; /* marfil, no blanco puro */
+  --color-ink-2: #d0c8b6;
+  --color-ink-muted: #948b76;
+
+  --color-brand: #cba25a; /* champán / oro */
+  --color-on-brand: #1c1608; /* texto oscuro SOBRE el oro (el oro es claro) */
+  --color-aqua: #199e70;
+  --color-amber: #c98500;
+  --color-violet: #9085e9;
+
+  --color-good: #4fa06f;
+  --color-warning: #e0a63a;
+  --color-critical: #cf5140;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-plane text-ink font-sans antialiased;
+}
+
+/* Las columnas numéricas alinean en vertical; las cifras sueltas usan dígitos proporcionales. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-brand) 40%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-hairline);
+  border-radius: 999px;
+}
+
+input[type='range'] {
+  accent-color: var(--color-brand);
+}
+
+/* ── Impresión / PDF ──────────────────────────────────────────────────
+   El navegador imprime a papel blanco: el tema oscuro se descarta y se
+   imprime SOLO el nodo marcado con .zona-imprimible. */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0b0b0b !important;
+  }
+
+  .no-imprimir {
+    display: none !important;
+  }
+
+  /* Saca la ficha del layout y la convierte en la única página. */
+  body * {
+    visibility: hidden;
+  }
+  .zona-imprimible,
+  .zona-imprimible * {
+    visibility: visible;
+  }
+  .zona-imprimible {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+}

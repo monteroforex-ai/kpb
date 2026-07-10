@@ -1,0 +1,18 @@
+# Despliegue en Render como un único servicio web (Blueprint).
+# En Render: New > Blueprint > conecta este repo. Detecta este archivo.
+services:
+  - type: web
+    name: kurbani-pre-baxt
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Descomenta y define tu clave para activar la IA del Priorizador.
+      # - key: OPENAI_API_KEY
+      #   sync: false
+      # Si defines un código, hará falta para registrarse (evita altas ajenas).
+      # - key: REGISTRO_CODIGO
+      #   sync: false
