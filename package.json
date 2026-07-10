@@ -3,15 +3,18 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "db:init": "node server/init_db.js",
-    "db:reset": "node server/init_db.js --reset",
-    "server": "node --env-file-if-exists=.env server/index.js",
-    "start": "node server/init_db.js && node server/index.js"
+    "db:init": "node --experimental-sqlite server/init_db.js",
+    "db:reset": "node --experimental-sqlite server/init_db.js --reset",
+    "server": "node --experimental-sqlite --env-file-if-exists=.env server/index.js",
+    "start": "node --experimental-sqlite server/init_db.js && node --experimental-sqlite server/index.js"
   },
   "dependencies": {
     "@fontsource/great-vibes": "^5.2.8",
