@@ -5,7 +5,9 @@ services:
     name: kurbani-pre-baxt
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    # --include=dev fuerza instalar vite/tailwind (devDependencies) aunque
+    # NODE_ENV=production; sin esto, `vite build` falla con "command not found".
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV
